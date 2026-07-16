@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>አል መውጁድ የውጭ ሀገር የስራ እና የጉዞ ወኪል ኤጀንሲ | Al Mewjud Agency</title>
+    <!-- Google Fonts for Modern Amharic & English Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            gold: '#D97706',
+                            emerald: '#059669',
+                            light: '#F8FAFC',
+                            purple: '#6D28D9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans Ethiopic', 'Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableCVArea, #printableCVArea * {
+                visibility: visible;
+            }
+            #printableCVArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-light font-sans text-slate-800 flex flex-col min-h-screen">
+
+    <header class="bg-brand-navy text-white sticky top-0 z-50 shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('public')">
+                <div class="bg-brand-gold p-2.5 rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-plane-departure text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">አል መውጁድ</h1>
+                    <p class="text-[10px] text-slate-400 font-light -mt-1">AL MEWJUD AGENCY</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" onclick="switchView('public')" class="hover:text-brand-gold transition-colors duration-200">መነሻ ገጽ</a>
+                <a href="#about" onclick="switchView('public')" class="hover:text-brand-gold transition-colors duration-200">ስለ እኛ</a>
+                <a href="#register" onclick="switchView('public')" class="hover:text-brand-gold transition-colors duration-200">የምዝገባ ፎርም</a>
+                <a href="#contact" onclick="switchView('public')" class="hover:text-brand-gold transition-colors duration-200">አድራሻ</a>
+            </nav>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="adminNavBtn" onclick="toggleAdminPortal()" class="bg-slate-800 hover:bg-slate-700 text-brand-gold hover:text-amber-500 px-3 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 border border-slate-700 transition">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>የአስተዳዳሪ ክፍል (Admin)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 border-l-4 border-brand-emerald text-white p-4 rounded shadow-2xl flex items-center space-x-3 transition-all duration-300 transform translate-y-10 opacity-0">
+        <i class="fa-solid fa-circle-check text-brand-emerald text-xl"></i>
+        <div>
+            <p id="toastMessage" class="text-xs font-semibold">መልዕክት</p>
+        </div>
+    </div>
+
+    <!-- SPA Main Content Wrapper -->
+    <main class="flex-grow">
+        
+        <div id="publicView" class="block">
+            
+            <!-- Hero Section -->
+            <section id="home" class="relative bg-brand-navy text-white overflow-hidden py-16 lg:py-20 no-print">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute inset-0 bg-repeat bg-center opacity-30" style="background-image: radial-gradient(circle, #fff 10%, transparent 10%), radial-gradient(circle, #fff 10%, transparent 10%); background-size: 20px 20px; background-position: 0 0, 10px 10px;"></div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-gold/20 text-brand-gold mb-6 border border-brand-gold/30">
+                            የህግ ሰውነት ያለው ህጋዊ ኤጀንሲ
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-bold leading-tight mb-6">
+                            የአመልካቾችን መረጃ በዘመናዊ መንገድ ወደ <span class="text-brand-gold">አረብ ሀገራት</span> ማስተላለፊያ ስርዓት
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+                            የእኛ ዲጂታል የቅጥር ማመልከቻ ፎርም በ `form.jpg` የተቀመጠውን ኦፊሴላዊ የሲቪ (CV) መዋቅር ሙሉ በሙሉ የተካ ሲሆን፤ አመልካቾች መረጃቸውን ሲያስገቡ ወዲያውኑ በሰርቨሩ ላይ ተመዝግቦ የሚታተም ዝግጁ ሲቪ ያዘጋጃል።
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#register" class="bg-brand-gold hover:bg-amber-600 text-center font-bold px-6 py-3.5 rounded-xl transition shadow">
+                                ምዝገባ ይጀምሩ (ፎርም ሙላ) <i class="fa-solid fa-arrow-down ml-2 text-sm"></i>
+                            </a>
+                            <a href="#about" class="bg-slate-800 hover:bg-slate-700 text-center font-semibold px-6 py-3.5 rounded-xl transition border border-slate-700">
+                                የበለጠ ይረዱ
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden lg:block relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-gold/30 to-transparent rounded-3xl blur-2xl"></div>
+                        <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+                            <div class="flex items-center space-x-4 mb-6">
+                                <div class="bg-brand-emerald/10 p-3 rounded-full text-brand-emerald">
+                                    <i class="fa-solid fa-file-invoice text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">ቀጥታ የሲቪ ህትመት (Print-Ready CV)</h4>
+                                    <p class="text-sm text-slate-400">ልክ በ `form.jpg` እንደተመለከተው ባለሁለት ቋንቋ ቅጽ</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 text-sm text-slate-300">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fa-solid fa-check text-brand-gold w-5"></i>
+                                    <span>ለቤት ስራ አስተዳዳሪዎች (House Maid) የተመቻቸ ፎርም</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fa-solid fa-check text-brand-gold w-5"></i>
+                                    <span>የክህሎት ዝርዝሮች (Ironing, Cooking, Baby Sitting...)</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fa-solid fa-check text-brand-gold w-5"></i>
+                                    <span>በአማርኛ፣ እንግሊዘኛ እና በአረብኛ ዝርዝሮች የተዘጋጀ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="py-12 bg-white no-print">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-8">
+                        <h3 class="text-3xl font-bold mb-3">ለምን አል መውጁድን ይመርጣሉ?</h3>
+                        <p class="text-slate-600 text-sm">ስራዎን እና ጉዞዎን አስተማማኝ ለማድረግ ህግ እና ስርዓትን በተከተለ መልኩ በትጋት እንሰራለን።</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border border-slate-100 bg-slate-50/50 rounded-2xl p-5 hover:shadow-lg transition duration-300">
+                            <div class="bg-amber-100 text-brand-gold w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-passport"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">ቀላል ምዝገባ</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                የቁም ፎቶ፣ የጉርድ ፎቶ፣ የፓስፖርት ኮፒ እና ዝርዝር መረጃዎችን በመሙላት ብቻ በደቂቃዎች ውስጥ ማመልከት ይችላሉ።
+                            </p>
+                        </div>
+                        <div class="border border-slate-100 bg-slate-50/50 rounded-2xl p-5 hover:shadow-lg transition duration-300">
+                            <div class="bg-emerald-100 text-brand-emerald w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-handshake-angle"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">ህጋዊ እና የታመነ</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                በመንግስት ህጋዊ ፈቃድ የተሰጠው ኤጀንሲ በመሆኑ መብትዎን እና ደህንነትዎን ሙሉ በሙሉ እናስጠብቃለን።
+                            </p>
+                        </div>
+                        <div class="border border-slate-100 bg-slate-50/50 rounded-2xl p-5 hover:shadow-lg transition duration-300">
+                            <div class="bg-blue-100 text-blue-600 w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">ቅርብ የሆነ ድጋፍ</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                መርካቶ በሚገኘው ዘመናዊ ቢሯችን በመገኘት ወይም በስልክ ቁጥሮቻችን በመደወል ፈጣን ምላሽ ያገኛሉ።
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="register" class="py-12 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div class="text-center mb-8 no-print">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-brand-navy">በ`form.jpg` የተመሰረተ በይነተገናኝ የቅጥር ፎርም</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-2">መረጃውን ሲሞሉ በስተቀኝ ያለው ኦፊሴላዊ የሲቪ ሰነድ በቀጥታ ይዘጋጃል!</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Left Side: Interactive Digital Form -->
+                        <div class="lg:col-span-6 space-y-6 no-print">
+                            <div class="bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                                <div class="bg-brand-purple p-5 text-white flex justify-between items-center">
+                                    <div>
+                                        <h4 class="font-bold text-lg">ዲጂታል የምዝገባ ቅጽ</h4>
+                                        <p class="text-[11px] text-slate-200">በቀኝ በኩል ያለውን ሲቪ ለማመንጨት እባክዎን በትክክል ይሙሉ</p>
+                                    </div>
+                                    <span class="bg-white/20 text-white font-bold text-xs px-2.5 py-1 rounded-full">
+                                        AL MEWJUD CV BUILDER
+                                    </span>
+                                </div>
+
+                                <!-- Form sending data directly to Django API -->
+                                <form id="cvForm" class="p-5 sm:p-6 space-y-6" onsubmit="handleFormSubmit(event)" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    
+                                    <!-- 1. Application Detail -->
+                                    <div class="space-y-4">
+                                        <h5 class="text-sm font-bold text-brand-purple border-b pb-1">1. የቅጥር መረጃ (APPLICATION DETAIL)</h5>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የስራ መደብ (Post Required) *</label>
+                                                <input type="text" id="input_post" name="post_required" value="HOUSE MAID" oninput="updateCVField('cv_post', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የሚሄዱበት ሀገር (Country) *</label>
+                                                <input type="text" id="input_country" name="destination_country" value="SAUDI" oninput="updateCVField('cv_country', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የወር ደመወዝ (Monthly Salary)</label>
+                                                <input type="text" id="input_salary" name="monthly_salary" placeholder="ለምሳሌ፡ 1000 SAR" oninput="updateCVField('cv_salary', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የውል ዘመን (Contract Period) *</label>
+                                                <input type="text" id="input_period" name="contract_period" value="2 YEARS" oninput="updateCVField('cv_period', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4 pt-2">
+                                        <h5 class="text-sm font-bold text-brand-purple border-b pb-1">2. የአመልካች መረጃ (DETAILS OF APPLICANT)</h5>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">ሙሉ ስም (Full Name) *</label>
+                                                <input type="text" id="input_name" name="full_name" placeholder="ሙሉ ስም በእንግሊዘኛ ያስገቡ" oninput="updateCVField('cv_name', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-700 mb-1">ዜግነት (Nationality)</label>
+                                                    <input type="text" id="input_nationality" name="nationality" value="ETHIOPIA" oninput="updateCVField('cv_nationality', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-700 mb-1">የፓስፖርት ቁጥር (Passport No) *</label>
+                                                    <input type="text" id="input_passport_no" name="passport_no" placeholder="EP000000" oninput="updateCVField('cv_passport_no', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-700 mb-1">የተሰጠበት ቀን (Date of Issue)</label>
+                                                    <input type="date" id="input_issue_date" name="date_of_issue" onchange="updateCVDate('cv_issue', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-700 mb-1">የሚያበቃበት ቀን (Date of Expiry) *</label>
+                                                    <input type="date" id="input_expiry_date" name="date_of_expiry" onchange="updateCVDate('cv_expiry', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-700 mb-1">ስልክ ቁጥር (Phone Number) *</label>
+                                                    <input type="tel" id="input_phone" name="phone_number" placeholder="ስልክ ቁጥር ያስገቡ" oninput="updateCVField('cv_phone', this.value); updateCVField('cv_phone_2', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-700 mb-1">የማመልከቻ ቀን (Date of App) *</label>
+                                                    <input type="date" id="input_app_date" onchange="updateCVDate('cv_app_date', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4 pt-2">
+                                        <h5 class="text-sm font-bold text-brand-purple border-b pb-1">3. አጠቃላይ መግለጫ (GENERAL DETAIL)</h5>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">ሃይማኖት (Religion) *</label>
+                                                <select id="input_religion" name="religion" onchange="updateCVField('cv_religion', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                    <option value="">ይምረጡ</option>
+                                                    <option value="CHRISTIAN">CHRISTIAN (ክርስቲያን)</option>
+                                                    <option value="MUSLIM">MUSLIM (ሙስሊም)</option>
+                                                    <option value="OTHER">OTHER (ሌላ)</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የትውልድ ቦታ (Place of Birth)</label>
+                                                <input type="text" id="input_birthplace" name="place_of_birth" placeholder="ለምሳሌ፡ Addis Ababa" oninput="updateCVField('cv_birthplace', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የትውልድ ቀን (Date of Birth) *</label>
+                                                <input type="date" id="input_dob" name="date_of_birth" onchange="updateCVDate('cv_dob', this.value); calculateAge(this.value);" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">ዕድሜ (Age)</label>
+                                                <input type="number" id="input_age" name="age" readonly placeholder="ከዶብ በቀጥታ ይሰላል" class="w-full p-2.5 bg-slate-100 border border-slate-300 rounded-lg text-xs text-slate-500 cursor-not-allowed">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">ቁመት (Height in cm)</label>
+                                                <input type="text" id="input_height" name="height" placeholder="ለምሳሌ፡ 160 cm" oninput="updateCVField('cv_height', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">ክብደት (Weight in kg)</label>
+                                                <input type="text" id="input_weight" name="weight" placeholder="ለምሳሌ፡ 55 kg" oninput="updateCVField('cv_weight', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የቆዳ ቀለም (Complexion)</label>
+                                                <input type="text" id="input_complexion" name="complexion" placeholder="ለምሳሌ፡ Fair" oninput="updateCVField('cv_complexion', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የጋብቻ ሁኔታ (Marital Status) *</label>
+                                                <select id="input_marital" name="marital_status" onchange="updateCVField('cv_marital', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                    <option value="">ይምረጡ</option>
+                                                    <option value="SINGLE">SINGLE (ያላገባ)</option>
+                                                    <option value="MARRIED">MARRIED (ያገባ)</option>
+                                                    <option value="DIVORCED">DIVORCED (የፈታ)</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">የልጆች ብዛት (No of Children)</label>
+                                                <input type="number" id="input_children" name="no_of_children" placeholder="ለምሳሌ፡ 0" oninput="updateCVField('cv_children', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">ትምህርት (Education Qualification) *</label>
+                                                <select id="input_education" name="education_qualification" onchange="updateCVField('cv_education', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple" required>
+                                                    <option value="PRIMARY LEVEL">PRIMARY LEVEL</option>
+                                                    <option value="JUNIOR LEVEL">JUNIOR LEVEL</option>
+                                                    <option value="HIGH SCHOOL">HIGH SCHOOL GRADUATE</option>
+                                                    <option value="DIPLOMA">DIPLOMA / UNIVERSITY</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4 pt-2">
+                                        <h5 class="text-sm font-bold text-brand-purple border-b pb-1">4. የክህሎት እና የቋንቋ ዝርዝር (SKILLS & LANGUAGES)</h5>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <!-- Languages -->
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">እንግሊዘኛ (English) *</label>
+                                                <select id="input_lang_en" name="english_lang" onchange="updateCVField('cv_lang_en', this.value)" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-xs" required>
+                                                    <option value="NO">NO</option>
+                                                    <option value="YES">YES</option>
+                                                    <option value="FAIR">FAIR (መካከለኛ)</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-semibold text-slate-700 mb-1">አረብኛ (Arabic) *</label>
+                                                <select id="input_lang_ar" name="arabic_lang" onchange="updateCVField('cv_lang_ar', this.value)" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-xs" required>
+                                                    <option value="NO">NO</option>
+                                                    <option value="YES">YES</option>
+                                                    <option value="FAIR">FAIR (መካከለኛ)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-2 bg-slate-100 p-3 rounded-lg border border-slate-200">
+                                            <p class="text-xs font-bold text-slate-700">የቤት ስራ ክህሎቶች (Skills & Experience) *</p>
+                                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                                <label class="flex items-center space-x-2 text-xs">
+                                                    <input type="checkbox" id="check_ironing" class="rounded text-brand-purple focus:ring-brand-purple" checked>
+                                                    <span>ብረት መተኮስ (Ironing)</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2 text-xs">
+                                                    <input type="checkbox" id="check_cooking" class="rounded text-brand-purple focus:ring-brand-purple">
+                                                    <span>ምግብ ማብሰል (Cooking)</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2 text-xs">
+                                                    <input type="checkbox" id="check_babysitting" class="rounded text-brand-purple focus:ring-brand-purple" checked>
+                                                    <span>ህጻን መንከባከብ (Baby Sitting)</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2 text-xs">
+                                                    <input type="checkbox" id="check_washing" class="rounded text-brand-purple focus:ring-brand-purple" checked>
+                                                    <span>ልብስ ማጠብ (Washing)</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2 text-xs">
+                                                    <input type="checkbox" id="check_cleaning" class="rounded text-brand-purple focus:ring-brand-purple" checked>
+                                                    <span>ቤት ማጽዳት (Cleaning)</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">የውጭ ሀገር የስራ ልምድ (Previous Employment Abroad)</label>
+                                            <textarea id="input_experience" name="previous_employment" placeholder="የቀድሞ የስራ ልምድ መግለጫ (ለምሳሌ 2 Years in Kuwait)" oninput="updateCVField('cv_experience', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs h-16 focus:ring-1 focus:ring-brand-purple"></textarea>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">ተጨማሪ አስተያየት (Remark)</label>
+                                            <input type="text" id="input_remark" name="remark" placeholder="አስተያየት ካለ" oninput="updateCVField('cv_remark', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-purple">
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4 pt-2">
+                                        <h5 class="text-sm font-bold text-brand-purple border-b pb-1">5. ፎቶዎች እና ሰነዶች መጫኛ (ATTACHMENTS)</h5>
+                                        
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                            <!-- Full Photo -->
+                                            <div class="border border-dashed border-slate-300 rounded-xl p-3 text-center relative h-32 flex flex-col justify-center items-center bg-slate-50">
+                                                <input type="file" id="input_full_photo" name="full_length_photo" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="handleImagePreview(this, 'cv_full_img', 'full_def')" required>
+                                                <div id="full_def" class="text-slate-500 text-xs">
+                                                    <i class="fa-solid fa-image text-xl text-brand-purple mb-1"></i>
+                                                    <p class="font-semibold">ሙሉ የቁም ፎቶ *</p>
+                                                    <p class="text-[9px]">JPEG / PNG</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Passport Size Photo -->
+                                            <div class="border border-dashed border-slate-300 rounded-xl p-3 text-center relative h-32 flex flex-col justify-center items-center bg-slate-50">
+                                                <input type="file" id="input_pass_photo" name="passport_size_photo" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="handleImagePreview(this, 'cv_pass_img', 'pass_def')" required>
+                                                <div id="pass_def" class="text-slate-500 text-xs">
+                                                    <i class="fa-solid fa-address-card text-xl text-brand-purple mb-1"></i>
+                                                    <p class="font-semibold">የጉርድ ፎቶ (3x4) *</p>
+                                                    <p class="text-[9px]">JPEG / PNG</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Passport Page Copy Photo -->
+                                            <div class="border border-dashed border-slate-300 rounded-xl p-3 text-center relative h-32 flex flex-col justify-center items-center bg-slate-50 sm:col-span-2">
+                                                <input type="file" id="input_passport_copy" name="passport_copy_photo" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="handleImagePreview(this, 'cv_passport_copy_img', 'passport_copy_def')" required>
+                                                <div id="passport_copy_def" class="text-slate-500 text-xs">
+                                                    <i class="fa-solid fa-passport text-xl text-brand-purple mb-1"></i>
+                                                    <p class="font-semibold">የፓስፖርት ዋና ገጽ ፎቶ (Passport Copy) *</p>
+                                                    <p class="text-[9px]">የፓስፖርቱ መረጃ ያለበት ገጽ ፎቶ/ኮፒ (JPEG / PNG)</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <div class="pt-2">
+                                        <button type="submit" class="w-full bg-brand-purple hover:bg-violet-800 text-white font-bold py-3.5 rounded-xl shadow transition flex items-center justify-center space-x-2">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                                            <span>አሁኑኑ መረጃውን መዝግብ እና ሲቪ አትም</span>
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-4">
+                            
+                            <div class="flex justify-between items-center no-print">
+                                <span class="text-sm font-bold text-slate-700 flex items-center space-x-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                                    <span>የቀጥታ ሲቪ እይታ (Interactive CV Preview)</span>
+                                </span>
+                                <button onclick="window.print()" class="bg-brand-emerald text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 hover:bg-emerald-700 transition">
+                                    <i class="fa-solid fa-print"></i>
+                                    <span>በቀጥታ አትም / Print</span>
+                                </button>
+                            </div>
+
+                            <!-- Simulated Printable CV Template from form.jpg -->
+                            <div id="printableCVArea" class="bg-white border-2 border-slate-800 p-4 sm:p-6 shadow-xl text-black font-serif text-[11px] leading-tight">
+                                
+                                <!-- Header Grid -->
+                                <div class="border-2 border-slate-800 mb-2">
+                                    <div class="flex items-center justify-between p-2 border-b-2 border-slate-800">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="flex flex-col items-center">
+                                                <i class="fa-solid fa-plane-departure text-amber-600 text-3xl"></i>
+                                                <div class="w-8 h-1 bg-slate-800 mt-1"></div>
+                                            </div>
+                                            <span class="text-xl sm:text-2xl font-bold tracking-wider font-sans text-slate-800">ALMEWJUDE AGENCY</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Grid Row 1 -->
+                                    <div class="grid grid-cols-12">
+                                        <!-- Photo Holder -->
+                                        <div class="col-span-4 border-r-2 border-slate-800 min-h-[140px] flex items-center justify-center bg-slate-50 relative p-1">
+                                            <img id="cv_full_img" src="https://placehold.co/150x200/F1F5F9/6D28D9?text=Full+Photo" class="h-full w-full object-contain" alt="Full Length">
+                                        </div>
+                                        <!-- Header Info fields -->
+                                        <div class="col-span-8 flex flex-col justify-between">
+                                            <div class="border-b-2 border-slate-800 p-1 font-bold text-center bg-slate-100 uppercase text-[12px]">APPLICATION FOR EMPLOYMENT</div>
+                                            <div class="border-b-2 border-slate-800 grid grid-cols-12">
+                                                <div class="col-span-5 p-1 font-bold">POST REQUIRED:</div>
+                                                <div id="cv_post" class="col-span-7 p-1 font-sans text-slate-900 bg-amber-50">HOUSE MAID</div>
+                                            </div>
+                                            <div class="border-b-2 border-slate-800 grid grid-cols-12">
+                                                <div class="col-span-5 p-1 font-bold">MONTHLY SALARY:</div>
+                                                <div id="cv_salary" class="col-span-7 p-1 font-sans text-slate-900 bg-amber-50">-</div>
+                                            </div>
+                                            <div class="border-b-2 border-slate-800 grid grid-cols-12">
+                                                <div class="col-span-5 p-1 font-bold">CONTRACT PERIOD:</div>
+                                                <div id="cv_period" class="col-span-7 p-1 font-sans text-slate-900 bg-amber-50">2 YEARS</div>
+                                            </div>
+                                            <div class="grid grid-cols-12">
+                                                <div class="col-span-3 p-1 font-bold">FULL NAME:</div>
+                                                <div id="cv_name" class="col-span-9 p-1 font-bold font-sans text-slate-900 bg-amber-50 uppercase">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-12 border-2 border-slate-800 mb-2">
+                                    <div class="col-span-6 border-r-2 border-slate-800 bg-purple-700 text-white p-1 font-bold text-center text-[10px] uppercase flex justify-between">
+                                        <span>DETAILS OF APPLICANT</span>
+                                        <span dir="rtl">تفاصيل مقدم الطلب</span>
+                                    </div>
+                                    <div class="col-span-6 bg-purple-700 text-white p-1 font-bold text-center text-[10px] uppercase">
+                                        APPLICATION DETAIL
+                                    </div>
+
+                                    <!-- Nationality -->
+                                    <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-bold">Nationality</div>
+                                    <div id="cv_nationality" class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-sans">ETHIOPIA</div>
+                                    <div class="col-span-1 border-r-2 border-b-2 border-slate-800 p-1 font-bold text-center" dir="rtl">الجنس</div>
+                                    <div class="col-span-5 border-b-2 border-slate-800 p-1 font-bold">COUNTRY: <span id="cv_country" class="font-normal font-sans">SAUDI</span></div>
+
+                                    <!-- Passport -->
+                                    <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-bold">PASSPORT NO</div>
+                                    <div id="cv_passport_no" class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-sans font-bold">-</div>
+                                    <div class="col-span-1 border-r-2 border-b-2 border-slate-800 p-1 font-bold text-center" dir="rtl">رقم</div>
+                                    <div class="col-span-5 border-b-2 border-slate-800 p-1 font-bold">PERIOD: <span id="cv_period_val" class="font-normal font-sans">2 YEARS</span></div>
+
+                                    <!-- Date of Issue -->
+                                    <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-bold">DATE OF ISSUE</div>
+                                    <div id="cv_issue" class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-sans">-</div>
+                                    <div class="col-span-1 border-r-2 border-b-2 border-slate-800 p-1 font-bold text-center" dir="rtl">تاريخ</div>
+                                    <div class="col-span-5 border-b-2 border-slate-800 p-1 font-bold">PHONE NUM: <span id="cv_phone" class="font-normal font-sans text-[10px]">-</span></div>
+
+                                    <!-- Date of Expiry -->
+                                    <div class="col-span-3 border-r-2 border-slate-800 p-1 font-bold">DATE OF EXPIRY</div>
+                                    <div id="cv_expiry" class="col-span-3 border-r-2 border-slate-800 p-1 font-sans">-</div>
+                                    <div class="col-span-6 p-1 bg-slate-100"></div>
+                                </div>
+
+                                <div class="grid grid-cols-12 border-2 border-slate-800 mb-2">
+                                    <div class="col-span-6 border-r-2 border-slate-800 bg-purple-700 text-white p-1 font-bold text-[10px] uppercase">
+                                        GENERAL DETAIL
+                                    </div>
+                                    <div class="col-span-6 bg-purple-700 text-white p-1 font-bold text-[10px] uppercase">
+                                        EDUCATION QUALIFICATION
+                                    </div>
+
+                                    <!-- Religion & Education Level -->
+                                    <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                                        <div class="col-span-5 p-1 font-bold">RELIGION:</div>
+                                        <div id="cv_religion" class="col-span-7 p-1 font-sans">-</div>
+                                    </div>
+                                    <div class="col-span-6 border-b-2 border-slate-800 p-1 font-bold text-center bg-amber-50">
+                                        <span id="cv_education">PRIMARY LEVEL</span>
+                                    </div>
+
+                                    <!-- Place of Birth & Phone Number -->
+                                    <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                                        <div class="col-span-5 p-1 font-bold">PLACE OF BIRTH:</div>
+                                        <div id="cv_birthplace" class="col-span-7 p-1 font-sans">-</div>
+                                    </div>
+                                    <div class="col-span-6 border-b-2 border-slate-800 bg-purple-700 text-white p-0.5 font-bold text-center text-[10px]">
+                                        PHONE NUMBER
+                                    </div>
+
+                                    <!-- Date of Birth & Phone Number value -->
+                                    <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                                        <div class="col-span-5 p-1 font-bold">DATE OF BIRTH:</div>
+                                        <div id="cv_dob" class="col-span-7 p-1 font-sans">-</div>
+                                    </div>
+                                    <div id="cv_phone_2" class="col-span-6 border-b-2 border-slate-800 p-1 font-sans text-center font-bold bg-amber-50">
+                                        -
+                                    </div>
+
+                                    <!-- Age & Date of Application Header -->
+                                    <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                                        <div class="col-span-5 p-1 font-bold">AGE:</div>
+                                        <div id="cv_age_val" class="col-span-7 p-1 font-sans">-</div>
+                                    </div>
+                                    <div class="col-span-6 border-b-2 border-slate-800 bg-purple-700 text-white p-0.5 font-bold text-center text-[10px]">
+                                        DATE OF APPLICATION
+                                    </div>
+
+                                    <!-- Height & App Date Value -->
+                                    <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                                        <div class="col-span-5 p-1 font-bold">HEIGHT:</div>
+                                        <div id="cv_height" class="col-span-7 p-1 font-sans">-</div>
+                                    </div>
+                                    <div id="cv_app_date" class="col-span-6 border-b-2 border-slate-800 p-1 font-sans text-center font-bold bg-amber-50">
+                                        -
+                                    </div>
+
+                                    <!-- Weight, Complexion, Marital Status, No of Children left side -->
+                                    <div class="col-span-6 border-r-2 border-slate-800 flex flex-col justify-between">
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">WEIGHT:</div>
+                                            <div id="cv_weight" class="col-span-7 p-1 font-sans">-</div>
+                                        </div>
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">COMPLEXION:</div>
+                                            <div id="cv_complexion" class="col-span-7 p-1 font-sans">-</div>
+                                        </div>
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">MARITAL STATUS:</div>
+                                            <div id="cv_marital" class="col-span-7 p-1 font-sans">-</div>
+                                        </div>
+                                        <div class="grid grid-cols-12">
+                                            <div class="col-span-5 p-1 font-bold">NO OF CHILDREN:</div>
+                                            <div id="cv_children" class="col-span-7 p-1 font-sans">-</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Languages Grid right side -->
+                                    <div class="col-span-6 flex flex-col justify-start">
+                                        <div class="bg-purple-700 text-white p-1 font-bold text-[10px] text-center flex justify-between">
+                                            <span>LANGUAGE AND EDUCATION</span>
+                                            <span dir="rtl">اللغة والتعليم</span>
+                                        </div>
+                                        <div class="grid grid-cols-12 border-b border-slate-800 text-center font-bold">
+                                            <div class="col-span-5 border-r border-slate-800 p-1">ENGLISH</div>
+                                            <div id="cv_lang_en" class="col-span-3 border-r border-slate-800 p-1 bg-amber-50 text-brand-purple">NO</div>
+                                            <div class="col-span-4 p-1" dir="rtl">الإنجليزية</div>
+                                        </div>
+                                        <div class="grid grid-cols-12 text-center font-bold">
+                                            <div class="col-span-5 border-r border-slate-800 p-1">ARABIC</div>
+                                            <div id="cv_lang_ar" class="col-span-3 border-r border-slate-800 p-1 bg-amber-50 text-brand-purple">NO</div>
+                                            <div class="col-span-4 p-1" dir="rtl">العربية</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-12 border-2 border-slate-800">
+                                    <!-- Left: Experience & Skills -->
+                                    <div class="col-span-6 border-r-2 border-slate-800 flex flex-col justify-between">
+                                        <div class="bg-purple-700 text-white p-1 font-bold text-[10px] flex justify-between">
+                                            <span>PREVIOUS EMPLOYMENT ABROAD</span>
+                                            <span dir="rtl">خبرة</span>
+                                        </div>
+                                        <div id="cv_experience" class="p-2 min-h-[40px] font-sans text-slate-800 border-b-2 border-slate-800">
+                                            -
+                                        </div>
+                                        
+                                        <!-- Skill Matrix -->
+                                        <div class="bg-purple-700 text-white p-1 font-bold text-[10px] text-center">
+                                            SKILL & EXPERIENCE
+                                        </div>
+                                        <!-- Ironing -->
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">IRONING</div>
+                                            <div id="cv_skill_ironing" class="col-span-3 border-x border-slate-300 p-1 text-center font-bold text-green-600">YES</div>
+                                            <div class="col-span-4 p-1 text-center" dir="rtl">الكوي</div>
+                                        </div>
+                                        <!-- Cooking -->
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">COOKING</div>
+                                            <div id="cv_skill_cooking" class="col-span-3 border-x border-slate-300 p-1 text-center font-bold text-red-500">NO</div>
+                                            <div class="col-span-4 p-1 text-center" dir="rtl">الطبخ</div>
+                                        </div>
+                                        <!-- Baby Sitting -->
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">BABY SITTING</div>
+                                            <div id="cv_skill_babysitting" class="col-span-3 border-x border-slate-300 p-1 text-center font-bold text-green-600">YES</div>
+                                            <div class="col-span-4 p-1 text-center" dir="rtl">عናية الرضع</div>
+                                        </div>
+                                        <!-- Washing -->
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">WASHING</div>
+                                            <div id="cv_skill_washing" class="col-span-3 border-x border-slate-300 p-1 text-center font-bold text-green-600">YES</div>
+                                            <div class="col-span-4 p-1 text-center" dir="rtl">تعليم الأ</div>
+                                        </div>
+                                        <!-- Cleaning -->
+                                        <div class="grid grid-cols-12 border-b border-slate-300">
+                                            <div class="col-span-5 p-1 font-bold">CLEANING</div>
+                                            <div id="cv_skill_cleaning" class="col-span-3 border-x border-slate-300 p-1 text-center font-bold text-green-600">YES</div>
+                                            <div class="col-span-4 p-1 text-center" dir="rtl">الغስيل</div>
+                                        </div>
+                                        <!-- Remark -->
+                                        <div class="grid grid-cols-12">
+                                            <div class="col-span-3 p-1 font-bold">REMARK</div>
+                                            <div id="cv_remark" class="col-span-9 border-l border-slate-300 p-1 font-sans text-slate-800">-</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-span-6 flex flex-col justify-between bg-slate-50 relative p-2 min-h-[280px]">
+                                        <div class="flex flex-col space-y-3">
+                                            <!-- 3x4 Photo Section -->
+                                            <div>
+                                                <span class="text-[9px] text-slate-400 font-bold uppercase block mb-1">3x4 Photo / የጉርድ ፎቶ</span>
+                                                <div class="w-full h-[110px] bg-slate-100 border border-slate-300 flex items-center justify-center rounded overflow-hidden shadow-sm">
+                                                    <img id="cv_pass_img" src="https://placehold.co/120x150/F1F5F9/6D28D9?text=3x4+Photo" class="h-full w-auto object-contain" alt="3x4 Photo">
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Passport Copy Section -->
+                                            <div>
+                                                <span class="text-[9px] text-slate-400 font-bold uppercase block mb-1">Passport Copy / የፓስፖርት ፎቶ</span>
+                                                <div class="w-full h-[110px] bg-slate-100 border border-slate-300 flex items-center justify-center rounded overflow-hidden shadow-sm">
+                                                    <img id="cv_passport_copy_img" src="https://placehold.co/200x120/F1F5F9/6D28D9?text=Passport+Copy" class="h-full w-auto object-contain" alt="Passport Copy">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Tiny Branding Footer at the bottom of printed sheet -->
+                                        <div class="text-[8px] text-slate-400 font-sans mt-3 text-right">
+                                            AL MEWJUD AGENCY, MERKATO • +251990666999
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="py-12 bg-white border-t border-slate-200 no-print">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-12 items-start">
+                        
+                        <!-- Contact Details -->
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="text-3xl font-bold text-brand-navy mb-4">አል መውጁድ የውጭ ሀገር የስራ ወኪል</h3>
+                                <p class="text-slate-600">በቀጥታ መጥተው ወይም በስልክ በመደወል አገልግሎቶቻችንን ያግኙ።</p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- Location -->
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-amber-100 text-brand-gold p-3 rounded-xl mt-1">
+                                        <i class="fa-solid fa-map-location-dot text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">የቢሮ አድራሻ</h4>
+                                        <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                                            አዲስ አበባ መርካቶ አራት መንታ፣ ሀግቤስ ፊት ለፊት፣ ሀሉድ ህንፃ 3ኛ ፎቅ፣ ቢሮ ቁጥር 490/491
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Phones -->
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-emerald-100 text-brand-emerald p-3 rounded-xl mt-1">
+                                        <i class="fa-solid fa-phone-volume text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">ስልክ ቁጥሮች</h4>
+                                        <div class="text-sm text-slate-600 space-y-1.5 mt-2">
+                                            <a href="tel:+251990666999" class="block hover:text-brand-gold transition"><i class="fa-solid fa-mobile-screen mr-2 opacity-70"></i>+251 990 666 999</a>
+                                            <a href="tel:+251911079097" class="block hover:text-brand-gold transition"><i class="fa-solid fa-mobile-screen mr-2 opacity-70"></i>+251 911 079 097</a>
+                                            <a href="tel:+251912495803" class="block hover:text-brand-gold transition"><i class="fa-solid fa-mobile-screen mr-2 opacity-70"></i>+251 912 495 803</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-blue-100 text-blue-600 p-3 rounded-xl mt-1">
+                                        <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">ኢሜል</h4>
+                                        <p class="text-sm text-slate-600 mt-1">
+                                            <a href="mailto:alemewjudagency@gmail.com" class="hover:text-brand-gold transition">alemewjudagency@gmail.com</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map/Visual Info -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fa-solid fa-clock text-brand-gold"></i>
+                                <h4 class="font-bold text-slate-800">የስራ ሰዓት</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                ከሰኞ እስከ ቅዳሜ ከጧቱ 2:30 እስከ ማታ 11:30 ድረስ አገልግሎት እንሰጣለን።
+                            </p>
+                            
+                            <div class="border-t border-slate-200 pt-6">
+                                <h5 class="font-bold text-sm text-slate-700 mb-3">ምልክት ወይም መለያ፡</h5>
+                                <ul class="text-xs text-slate-500 space-y-2 list-disc pl-5">
+                                    <li>መርካቶ አራት መንታ ሲደርሱ ታዋቂውን የሀግቤስ ህንፃ ፊት ለፊት ይመልከቱ።</li>
+                                    <li>ሀሉድ ህንፃ ላይ ይውጡ (በደረጃ ወይም በሊፍት)።</li>
+                                    <li>3ኛ ፎቅ ላይ ቢሮ ቁጥር 490 ወይም 491 ውስጥ እንገኛለን።</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <div id="adminPortalView" class="hidden min-h-[70vh] bg-slate-900 text-slate-100 py-12 px-4 no-print">
+            
+            <!-- Admin Lock Screen (Shown if not logged in) -->
+            <div id="adminLockScreen" class="max-w-md mx-auto bg-slate-950 border border-slate-800 p-8 rounded-2xl shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="bg-amber-500/10 text-brand-gold w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-solid fa-lock text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">አስተዳዳሪ መግቢያ (Admin Portal)</h3>
+                    <p class="text-xs text-slate-400 mt-1">መቆጣጠሪያ ሰሌዳውን ለመክፈት እባክዎ የይለፍ ቃል ያስገቡ።</p>
+                    <p class="text-[10px] text-brand-gold/60 mt-0.5">የሙከራ የይለፍ ቃል: <span class="font-mono bg-slate-900 px-1 py-0.5 rounded">admin123</span></p>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">የይለፍ ቃል *</label>
+                        <input type="password" id="adminPasswordInput" placeholder="••••••••" class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:ring-1 focus:ring-brand-gold focus:border-brand-gold" required>
+                        <p id="loginErrorMsg" class="hidden text-red-500 text-xs mt-1">የገቡት የይለፍ ቃል ትክክል አይደለም!</p>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-gold hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-lg text-sm transition">
+                        ግባ (Access Portal)
+                    </button>
+                </form>
+            </div>
+
+            <div id="adminDashboard" class="hidden max-w-7xl mx-auto space-y-8">
+                
+                <!-- Dashboard Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-5 gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2 text-brand-gold font-bold text-xs mb-1 uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                            <span>አል መውጁድ ኤጀንሲ የዳታ ቁጥጥር ሰሌዳ</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">የአመልካቾች ማኔጅመንት (Applicants Dashboard)</h2>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="logoutAdmin()" class="bg-red-950/40 hover:bg-red-900 text-red-400 border border-red-900/60 px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>ውጣ (Logout)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Panel Row -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 font-medium block">ጠቅላላ አመልካች</span>
+                            <span id="stat_total" class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 block">0</span>
+                        </div>
+                        <div class="bg-blue-500/10 text-blue-400 p-3.5 rounded-xl">
+                            <i class="fa-solid fa-users text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 font-medium block">በመጠባበቅ ላይ (Pending)</span>
+                            <span id="stat_pending" class="text-2xl sm:text-3xl font-bold text-amber-500 tracking-tight mt-1 block">0</span>
+                        </div>
+                        <div class="bg-amber-500/10 text-amber-500 p-3.5 rounded-xl">
+                            <i class="fa-solid fa-hourglass-half text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 font-medium block">የጸደቁ (Approved)</span>
+                            <span id="stat_approved" class="text-2xl sm:text-3xl font-bold text-emerald-500 tracking-tight mt-1 block">0</span>
+                        </div>
+                        <div class="bg-emerald-500/10 text-emerald-500 p-3.5 rounded-xl">
+                            <i class="fa-solid fa-circle-check text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 font-medium block">ወደ ውጭ የሄዱ (Deployed)</span>
+                            <span id="stat_deployed" class="text-2xl sm:text-3xl font-bold text-indigo-400 tracking-tight mt-1 block">0</span>
+                        </div>
+                        <div class="bg-indigo-500/10 text-indigo-400 p-3.5 rounded-xl">
+                            <i class="fa-solid fa-plane-departure text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Advanced Filters Panel -->
+                <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl space-y-4">
+                    <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-sliders text-brand-gold"></i>
+                        <span>የላቁ መፈለጊያ ማጣሪያዎች (Filters)</span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">በስም ወይም በፓስፖርት ፈልግ</label>
+                            <div class="relative">
+                                <input type="text" id="adminSearchInput" oninput="applyFilters()" placeholder="ለምሳሌ፡ Aster / EP123..." class="w-full p-2.5 pl-9 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-brand-gold focus:border-brand-gold">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-xs text-slate-500"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ሀገር ማጣሪያ (Destination)</label>
+                            <select id="filterCountry" onchange="applyFilters()" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-brand-gold">
+                                <option value="ALL">ሁሉንም አሳይ (All)</option>
+                                <option value="SAUDI">SAUDI</option>
+                                <option value="KUWAIT">KUWAIT</option>
+                                <option value="UAE">UAE</option>
+                                <option value="QATAR">QATAR</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ሃይማኖት ማጣሪያ (Religion)</label>
+                            <select id="filterReligion" onchange="applyFilters()" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-brand-gold">
+                                <option value="ALL">ሁሉንም አሳይ (All)</option>
+                                <option value="CHRISTIAN">CHRISTIAN</option>
+                                <option value="MUSLIM">MUSLIM</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ሁኔታ (Process Status)</label>
+                            <select id="filterStatus" onchange="applyFilters()" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-brand-gold">
+                                <option value="ALL">ሁሉንም አሳይ (All)</option>
+                                <option value="PENDING">በመጠባበቅ ላይ (Pending)</option>
+                                <option value="APPROVED">የጸደቀ (Approved)</option>
+                                <option value="DEPLOYED">የሄደ (Deployed)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+                    <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+                        <h4 class="font-bold text-sm text-white">አጠቃላይ የአመልካቾች ዝርዝር</h4>
+                        <span id="showingCount" class="text-xs text-brand-gold bg-amber-500/10 px-2 py-1 rounded-full font-semibold">0 አመልካቾች ተገኝተዋል</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="bg-slate-900 text-[10px] text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="py-3.5 px-4 font-bold">አመልካች (Applicant)</th>
+                                    <th class="py-3.5 px-4 font-bold">የፓስፖርት ቁጥር</th>
+                                    <th class="py-3.5 px-4 font-bold">የስራ መደብ / ሀገር</th>
+                                    <th class="py-3.5 px-4 font-bold">ሃይማኖት</th>
+                                    <th class="py-3.5 px-4 font-bold">ስልክ ቁጥር</th>
+                                    <th class="py-3.5 px-4 font-bold">የስራ ሁኔታ</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">ድርጊት (Actions)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminApplicantsTableBody" class="divide-y divide-slate-800/50">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="tableEmptyState" class="hidden p-12 text-center text-slate-500">
+                        <i class="fa-solid fa-folder-open text-4xl mb-3 block"></i>
+                        <p class="text-sm">ምንም አመልካች አልተገኘም!</p>
+                    </div>
+                </div>
+
+                <div id="adminCVPrintPreviewSection" class="hidden bg-slate-950 border border-slate-800 p-6 rounded-xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                        <div>
+                            <h4 class="text-base font-bold text-white">የተመረጠ አመልካች ሲቪ ህትመት (Print-Ready CV)</h4>
+                            <p class="text-xs text-slate-400">ይህንን ሲቪ በቀጥታ ማተም ወይም በፒዲኤፍ (PDF) ማውረድ ይችላሉ።</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="printLoadedAdminCV()" class="bg-brand-emerald text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-700 transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-print"></i>
+                                <span>አትም (Print CV)</span>
+                            </button>
+                            <button onclick="closeCVPrintPreview()" class="bg-slate-800 text-slate-400 px-3 py-2 rounded-lg text-xs hover:text-white transition">
+                                ዝጋ
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center bg-slate-900 p-4 rounded-xl overflow-y-auto max-h-[70vh] no-scrollbar">
+                        <div id="adminClonedCVContainer" class="w-full max-w-[800px]"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-slate-400 text-sm py-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8 border-b border-slate-800 pb-8">
+                <div class="space-y-3">
+                    <h5 class="text-white font-bold">አል መውጁድ</h5>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        ከተለያዩ ሀገራት ጋር ባለን ጠንካራ ግንኙነት አስተማማኝ እና ፈጣን የውጭ ሀገር የስራ ምልመላ እና የጉዞ ድጋፍ እንሰጣለን።
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h5 class="text-white font-bold">አቋራጮች</h5>
+                    <ul class="text-xs space-y-2">
+                        <li><a href="#home" onclick="switchView('public')" class="hover:text-white transition">መነሻ ገጽ</a></li>
+                        <li><a href="#about" onclick="switchView('public')" class="hover:text-white transition">ስለ እኛ</a></li>
+                        <li><a href="#register" onclick="switchView('public')" class="hover:text-white transition">የምዝገባ ፎርም</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h5 class="text-white font-bold">እርዳታ ይፈልጋሉ?</h5>
+                    <p class="text-xs text-slate-400">በቀጥታ በኢሜል ይፃፉልን፡</p>
+                    <a href="mailto:alemewjudagency@gmail.com" class="text-brand-gold text-xs block hover:underline">alemewjudagency@gmail.com</a>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-between items-center text-xs">
+                <p>© 2026 አል መውጁድ የውጭ ሀገር የስራ ወኪል። መብቱ በህግ የተጠበቀ ነው።</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let APPLICANTS_DB = [];
+        let IS_ADMIN_LOGGED_IN = false;
+
+        // Fetch Applicants on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchApplicants();
+            
+            // Set default date of application
+            const today = new Date().toISOString().split('T')[0];
+            const dateAppInput = document.getElementById('input_app_date');
+            if (dateAppInput) {
+                dateAppInput.value = today;
+                updateCVDate('cv_app_date', today);
+            }
+        });
+
+        // Dynamic Fetch from Django API
+        function fetchApplicants() {
+            fetch('/api/applicants/')
+                .then(res => res.json())
+                .then(data => {
+                    APPLICANTS_DB = data.applicants;
+                    if (IS_ADMIN_LOGGED_IN) {
+                        renderApplicantsList();
+                        updateAdminStats();
+                    }
+                })
+                .catch(err => console.error("Error loading applicants:", err));
+        }
+
+        // Synchronize inputs dynamically to the printable CV Template
+        function updateCVField(targetId, value) {
+            const el = document.getElementById(targetId);
+            if (el) {
+                el.textContent = value ? value.toUpperCase() : "-";
+            }
+            if (targetId === 'cv_period') {
+                const num = parseInt(value) || 2;
+                const pValEl = document.getElementById('cv_period_val');
+                if (pValEl) pValEl.textContent = value.toUpperCase();
+            }
+        }
+
+        // Format dates into readable DD/MM/YYYY format
+        function updateCVDate(targetId, value) {
+            const el = document.getElementById(targetId);
+            if (el && value) {
+                const date = new Date(value);
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                el.textContent = `${day}/${month}/${year}`;
+            } else if (el) {
+                el.textContent = "-";
+            }
+        }
+
+        // Calculate Age dynamically from Date of Birth
+        function calculateAge(dobValue) {
+            if (!dobValue) return;
+            const dob = new Date(dobValue);
+            const diffMs = Date.now() - dob.getTime();
+            const ageDate = new Date(diffMs);
+            const age = Math.abs(ageDate.getUTCFullYear() - 1970);
+            
+            document.getElementById('input_age').value = age;
+            const cvAgeVal = document.getElementById('cv_age_val');
+            if (cvAgeVal) cvAgeVal.textContent = age;
+        }
+
+        // Local Preview for newly selected photos
+        function handleImagePreview(input, targetImageId, defaultTextId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(targetImageId).src = e.target.result;
+                    if (document.getElementById(defaultTextId)) {
+                        document.getElementById(defaultTextId).classList.add('hidden');
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function showNotification(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 4000);
+        }
+
+        // Form Submit handler sending to real Django API
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('cvForm');
+            const formData = new FormData(form);
+
+            // Append checkbox status
+            formData.append('ironing', document.getElementById('check_ironing').checked ? 'YES' : 'NO');
+            formData.append('cooking', document.getElementById('check_cooking').checked ? 'YES' : 'NO');
+            formData.append('baby_sitting', document.getElementById('check_babysitting').checked ? 'YES' : 'NO');
+            formData.append('washing', document.getElementById('check_washing').checked ? 'YES' : 'NO');
+            formData.append('cleaning', document.getElementById('check_cleaning').checked ? 'YES' : 'NO');
+
+            showNotification("እባክዎ ይጠብቁ፣ መረጃው በዳታቤዙ ውስጥ እየተመዘገበ ነው...");
+
+            fetch('/api/submit/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showNotification("አመልካቹ በተሳካ ሁኔታ በዳታቤዙ ውስጥ ተመዝግቧል!");
+                    fetchApplicants(); // Reload list
+                    window.print();    // Trigger print preview
+                } else {
+                    showNotification("ስህተት: " + data.message);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showNotification("መረዳት አልተቻለም፣ እባክዎ ፋይሎችን በትክክል መጫንዎን ያረጋግጡ።");
+            });
+        }
+
+        function switchView(target) {
+            const publicView = document.getElementById('publicView');
+            const adminPortalView = document.getElementById('adminPortalView');
+            const adminNavBtn = document.getElementById('adminNavBtn');
+
+            if (target === 'public') {
+                publicView.classList.remove('hidden');
+                adminPortalView.classList.add('hidden');
+                adminNavBtn.classList.remove('bg-brand-gold', 'text-slate-950');
+                adminNavBtn.classList.add('bg-slate-800', 'text-brand-gold');
+            } else if (target === 'admin') {
+                publicView.classList.add('hidden');
+                adminPortalView.classList.remove('hidden');
+                adminNavBtn.classList.add('bg-brand-gold', 'text-slate-950');
+                adminNavBtn.classList.remove('bg-slate-800', 'text-brand-gold');
+                
+                if (IS_ADMIN_LOGGED_IN) {
+                    document.getElementById('adminLockScreen').classList.add('hidden');
+                    document.getElementById('adminDashboard').classList.remove('hidden');
+                    renderApplicantsList();
+                    updateAdminStats();
+                } else {
+                    document.getElementById('adminLockScreen').classList.remove('hidden');
+                    document.getElementById('adminDashboard').classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleAdminPortal() {
+            const isPublicVisible = !document.getElementById('publicView').classList.contains('hidden');
+            if (isPublicVisible) {
+                switchView('admin');
+            } else {
+                switchView('public');
+            }
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('adminPasswordInput').value;
+            
+            if (password === 'admin123') {
+                IS_ADMIN_LOGGED_IN = true;
+                document.getElementById('loginErrorMsg').classList.add('hidden');
+                document.getElementById('adminLockScreen').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                
+                showNotification("መልካም የስራ ቀን! አስተዳዳሪ በተሳካ ሁኔታ ገብቷል።");
+                renderApplicantsList();
+                updateAdminStats();
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            IS_ADMIN_LOGGED_IN = false;
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminLockScreen').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            showNotification("ከተቆጣጠሪያ ሰሌዳው በተሳካ ሁኔታ ወጥተዋል።");
+        }
+
+        function updateAdminStats() {
+            const total = APPLICANTS_DB.length;
+            const pending = APPLICANTS_DB.filter(a => a.status === 'PENDING').length;
+            const approved = APPLICANTS_DB.filter(a => a.status === 'APPROVED').length;
+            const deployed = APPLICANTS_DB.filter(a => a.status === 'DEPLOYED').length;
+
+            document.getElementById('stat_total').textContent = total;
+            document.getElementById('stat_pending').textContent = pending;
+            document.getElementById('stat_approved').textContent = approved;
+            document.getElementById('stat_deployed').textContent = deployed;
+        }
+
+        function applyFilters() {
+            renderApplicantsList();
+        }
+
+        function renderApplicantsList() {
+            const query = document.getElementById('adminSearchInput').value.toLowerCase();
+            const filterCountry = document.getElementById('filterCountry').value;
+            const filterReligion = document.getElementById('filterReligion').value;
+            const filterStatus = document.getElementById('filterStatus').value;
+
+            const filtered = APPLICANTS_DB.filter(app => {
+                const matchesSearch = app.full_name.toLowerCase().includes(query) || app.passport_no.toLowerCase().includes(query);
+                const matchesCountry = filterCountry === 'ALL' || app.destination_country.toUpperCase() === filterCountry;
+                const matchesReligion = filterReligion === 'ALL' || (app.religion && app.religion.toUpperCase() === filterReligion);
+                const matchesStatus = filterStatus === 'ALL' || app.status.toUpperCase() === filterStatus;
+                
+                return matchesSearch && matchesCountry && matchesReligion && matchesStatus;
+            });
+
+            document.getElementById('showingCount').textContent = `${filtered.length} አመልካቾች ተገኝተዋል`;
+
+            const tbody = document.getElementById('adminApplicantsTableBody');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                document.getElementById('tableEmptyState').classList.remove('hidden');
+                return;
+            } else {
+                document.getElementById('tableEmptyState').classList.add('hidden');
+            }
+
+            filtered.forEach(app => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/40 border-b border-slate-800/40 transition duration-150";
+
+                let statusBadge = '';
+                if (app.status === 'PENDING') {
+                    statusBadge = `<span class="bg-amber-500/10 text-amber-500 text-[10px] font-bold px-2 py-1 rounded-full"><i class="fa-regular fa-clock mr-1"></i>በመጠባበቅ ላይ</span>`;
+                } else if (app.status === 'APPROVED') {
+                    statusBadge = `<span class="bg-emerald-500/10 text-emerald-500 text-[10px] font-bold px-2 py-1 rounded-full"><i class="fa-regular fa-circle-check mr-1"></i>የጸደቀ</span>`;
+                } else if (app.status === 'DEPLOYED') {
+                    statusBadge = `<span class="bg-indigo-500/10 text-indigo-400 text-[10px] font-bold px-2 py-1 rounded-full"><i class="fa-solid fa-plane-departure mr-1"></i>የሄደ</span>`;
+                }
+
+                const photoUrl = app.passport_size_photo ? app.passport_size_photo : 'https://placehold.co/120x150/E2E8F0/6D28D9?text=Photo';
+
+                tr.innerHTML = `
+                    <td class="py-4 px-4 font-semibold text-white">
+                        <div class="flex items-center space-x-3">
+                            <img src="${photoUrl}" alt="" class="w-8 h-10 object-contain rounded bg-slate-800 border border-slate-700">
+                            <div>
+                                <p class="text-xs font-bold uppercase text-brand-gold">${app.full_name}</p>
+                                <p class="text-[9px] text-slate-500 mt-0.5">የማመልከቻ ቀን: ${app.applied_at}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 font-mono font-bold tracking-wider text-slate-200">${app.passport_no}</td>
+                    <td class="py-4 px-4">
+                        <p class="font-bold text-slate-200">${app.post_required}</p>
+                        <p class="text-[10px] text-slate-400 font-sans">${app.destination_country}</p>
+                    </td>
+                    <td class="py-4 px-4 font-bold text-slate-400">${app.religion || '-'}</td>
+                    <td class="py-4 px-4 font-mono">${app.phone_number}</td>
+                    <td class="py-4 px-4">${statusBadge}</td>
+                    <td class="py-4 px-4 text-right">
+                        <div class="flex items-center justify-end space-x-2">
+                            <select onchange="updateApplicantStatus('${app.id}', this.value)" class="bg-slate-900 border border-slate-700 rounded p-1 text-[10px] text-slate-300 focus:ring-1 focus:ring-brand-gold">
+                                <option value="PENDING" ${app.status === 'PENDING' ? 'selected' : ''}>PENDING</option>
+                                <option value="APPROVED" ${app.status === 'APPROVED' ? 'selected' : ''}>APPROVED</option>
+                                <option value="DEPLOYED" ${app.status === 'DEPLOYED' ? 'selected' : ''}>DEPLOYED</option>
+                            </select>
+
+                            <button onclick="loadAndRenderAdminCV('${app.id}')" class="bg-brand-purple hover:bg-violet-800 text-white p-1.5 rounded text-[11px] font-bold transition flex items-center space-x-1" title="ሲቪ አትም">
+                                <i class="fa-solid fa-print"></i>
+                                <span class="hidden lg:inline">ሲቪ አትም</span>
+                            </button>
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateApplicantStatus(id, newStatus) {
+            fetch(`/api/update-status/${id}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showNotification("የአመልካቹ የቅጥር ሁኔታ በተሳካ ሁኔታ ተቀይሯል!");
+                    fetchApplicants();
+                } else {
+                    showNotification("ማስተካከል አልተቻለም።");
+                }
+            })
+            .catch(err => console.error(err));
+        }
+
+        function loadAndRenderAdminCV(id) {
+            const app = APPLICANTS_DB.find(a => String(a.id) === String(id));
+            if (!app) return;
+
+            const container = document.getElementById('adminClonedCVContainer');
+            
+            const fullPhoto = app.full_length_photo ? app.full_length_photo : 'https://placehold.co/150x200/F1F5F9/6D28D9?text=Full+Photo';
+            const passPhoto = app.passport_size_photo ? app.passport_size_photo : 'https://placehold.co/120x150/E2E8F0/6D28D9?text=3x4+Photo';
+            const passCopy = app.passport_copy_photo ? app.passport_copy_photo : 'https://placehold.co/200x120/E2E8F0/6D28D9?text=Passport+Copy';
+
+            container.innerHTML = `
+                <div id="printableCVArea" class="bg-white border-2 border-slate-800 p-6 text-black font-serif text-[11px] leading-tight shadow-xl">
+                    
+                    <div class="border-2 border-slate-800 mb-2">
+                        <div class="flex items-center justify-between p-2 border-b-2 border-slate-800">
+                            <div class="flex items-center space-x-2">
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-solid fa-plane-departure text-amber-600 text-3xl"></i>
+                                    <div class="w-8 h-1 bg-slate-800 mt-1"></div>
+                                </div>
+                                <span class="text-xl sm:text-2xl font-bold tracking-wider font-sans text-slate-800">ALMEWJUDE AGENCY</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12">
+                            <div class="col-span-4 border-r-2 border-slate-800 min-h-[140px] flex items-center justify-center bg-slate-50 relative p-1">
+                                <img src="${fullPhoto}" class="h-full w-full object-contain" alt="Full Length">
+                            </div>
+                            <div class="col-span-8 flex flex-col justify-between">
+                                <div class="border-b-2 border-slate-800 p-1 font-bold text-center bg-slate-100 uppercase text-[12px]">APPLICATION FOR EMPLOYMENT</div>
+                                <div class="border-b-2 border-slate-800 grid grid-cols-12">
+                                    <div class="col-span-5 p-1 font-bold">POST REQUIRED:</div>
+                                    <div class="col-span-7 p-1 font-sans text-slate-900 bg-amber-50 uppercase">${app.post_required}</div>
+                                </div>
+                                <div class="border-b-2 border-slate-800 grid grid-cols-12">
+                                    <div class="col-span-5 p-1 font-bold">MONTHLY SALARY:</div>
+                                    <div class="col-span-7 p-1 font-sans text-slate-900 bg-amber-50 uppercase">${app.monthly_salary || '-'}</div>
+                                </div>
+                                <div class="border-b-2 border-slate-800 grid grid-cols-12">
+                                    <div class="col-span-5 p-1 font-bold">CONTRACT PERIOD:</div>
+                                    <div class="col-span-7 p-1 font-sans text-slate-900 bg-amber-50 uppercase">${app.contract_period}</div>
+                                </div>
+                                <div class="grid grid-cols-12">
+                                    <div class="col-span-3 p-1 font-bold">FULL NAME:</div>
+                                    <div class="col-span-9 p-1 font-bold font-sans text-slate-900 bg-amber-50 uppercase">${app.full_name}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 border-2 border-slate-800 mb-2">
+                        <div class="col-span-6 border-r-2 border-slate-800 bg-purple-700 text-white p-1 font-bold text-center text-[10px] uppercase flex justify-between">
+                            <span>DETAILS OF APPLICANT</span>
+                            <span dir="rtl">تفاصيل مقدم الطلب</span>
+                        </div>
+                        <div class="col-span-6 bg-purple-700 text-white p-1 font-bold text-center text-[10px] uppercase">
+                            APPLICATION DETAIL
+                        </div>
+
+                        <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-bold">Nationality</div>
+                        <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-sans uppercase">${app.nationality}</div>
+                        <div class="col-span-1 border-r-2 border-b-2 border-slate-800 p-1 font-bold text-center" dir="rtl">الجنس</div>
+                        <div class="col-span-5 border-b-2 border-slate-800 p-1 font-bold">COUNTRY: <span class="font-normal font-sans uppercase">${app.destination_country}</span></div>
+
+                        <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-bold">PASSPORT NO</div>
+                        <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-sans font-bold uppercase">${app.passport_no}</div>
+                        <div class="col-span-1 border-r-2 border-b-2 border-slate-800 p-1 font-bold text-center" dir="rtl">رقم</div>
+                        <div class="col-span-5 border-b-2 border-slate-800 p-1 font-bold">PERIOD: <span class="font-normal font-sans uppercase">${app.contract_period}</span></div>
+
+                        <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-bold">DATE OF ISSUE</div>
+                        <div class="col-span-3 border-r-2 border-b-2 border-slate-800 p-1 font-sans uppercase">${app.date_of_issue || '-'}</div>
+                        <div class="col-span-1 border-r-2 border-b-2 border-slate-800 p-1 font-bold text-center" dir="rtl">تاريخ</div>
+                        <div class="col-span-5 border-b-2 border-slate-800 p-1 font-bold">PHONE NUM: <span class="font-normal font-sans text-[10px]">${app.phone_number}</span></div>
+
+                        <div class="col-span-3 border-r-2 border-slate-800 p-1 font-bold">DATE OF EXPIRY</div>
+                        <div class="col-span-3 border-r-2 border-slate-800 p-1 font-sans uppercase">${app.date_of_expiry || '-'}</div>
+                        <div class="col-span-6 p-1 bg-slate-100"></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 border-2 border-slate-800 mb-2">
+                        <div class="col-span-6 border-r-2 border-slate-800 bg-purple-700 text-white p-1 font-bold text-[10px] uppercase">
+                            GENERAL DETAIL
+                        </div>
+                        <div class="col-span-6 bg-purple-700 text-white p-1 font-bold text-[10px] uppercase">
+                            EDUCATION QUALIFICATION
+                        </div>
+
+                        <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                            <div class="col-span-5 p-1 font-bold">RELIGION:</div>
+                            <div class="col-span-7 p-1 font-sans uppercase">${app.religion || '-'}</div>
+                        </div>
+                        <div class="col-span-6 border-b-2 border-slate-800 p-1 font-bold text-center bg-amber-50 uppercase">
+                            <span>${app.education_qualification}</span>
+                        </div>
+
+                        <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                            <div class="col-span-5 p-1 font-bold">PLACE OF BIRTH:</div>
+                            <div class="col-span-7 p-1 font-sans uppercase">${app.place_of_birth || '-'}</div>
+                        </div>
+                        <div class="col-span-6 border-b-2 border-slate-800 bg-purple-700 text-white p-0.5 font-bold text-center text-[10px]">
+                            PHONE NUMBER
+                        </div>
+
+                        <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                            <div class="col-span-5 p-1 font-bold">DATE OF BIRTH:</div>
+                            <div class="col-span-7 p-1 font-sans uppercase">${app.date_of_birth || '-'}</div>
+                        </div>
+                        <div class="col-span-6 border-b-2 border-slate-800 p-1 font-sans text-center font-bold bg-amber-50">
+                            ${app.phone_number}
+                        </div>
+
+                        <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                            <div class="col-span-5 p-1 font-bold">AGE:</div>
+                            <div class="col-span-7 p-1 font-sans">${app.age || '-'}</div>
+                        </div>
+                        <div class="col-span-6 border-b-2 border-slate-800 bg-purple-700 text-white p-0.5 font-bold text-center text-[10px]">
+                            DATE OF APPLICATION
+                        </div>
+
+                        <div class="col-span-6 border-r-2 border-b-2 border-slate-800 grid grid-cols-12">
+                            <div class="col-span-5 p-1 font-bold">HEIGHT:</div>
+                            <div class="col-span-7 p-1 font-sans uppercase">${app.height || '-'}</div>
+                        </div>
+                        <div class="col-span-6 border-b-2 border-slate-800 p-1 font-sans text-center font-bold bg-amber-50">
+                            ${app.applied_at}
+                        </div>
+
+                        <div class="col-span-6 border-r-2 border-slate-800 flex flex-col justify-between">
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">WEIGHT:</div>
+                                <div class="col-span-7 p-1 font-sans uppercase">${app.weight || '-'}</div>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">COMPLEXION:</div>
+                                <div class="col-span-7 p-1 font-sans uppercase">${app.complexion || '-'}</div>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">MARITAL STATUS:</div>
+                                <div class="col-span-7 p-1 font-sans uppercase">${app.marital_status || '-'}</div>
+                            </div>
+                            <div class="grid grid-cols-12">
+                                <div class="col-span-5 p-1 font-bold">NO OF CHILDREN:</div>
+                                <div class="col-span-7 p-1 font-sans">${app.no_of_children || '-'}</div>
+                            </div>
+                        </div>
+
+                        <div class="col-span-6 flex flex-col justify-start">
+                            <div class="bg-purple-700 text-white p-1 font-bold text-[10px] text-center flex justify-between">
+                                <span>LANGUAGE AND EDUCATION</span>
+                                <span dir="rtl">اللغة والتعليم</span>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-800 text-center font-bold">
+                                <div class="col-span-5 border-r border-slate-800 p-1">ENGLISH</div>
+                                <div class="col-span-3 border-r border-slate-800 p-1 bg-amber-50 text-brand-purple">${app.english_lang}</div>
+                                <div class="col-span-4 p-1" dir="rtl">الإنجليزية</div>
+                            </div>
+                            <div class="grid grid-cols-12 text-center font-bold">
+                                <div class="col-span-5 border-r border-slate-800 p-1">ARABIC</div>
+                                <div class="col-span-3 border-r border-slate-800 p-1 bg-amber-50 text-brand-purple">${app.arabic_lang}</div>
+                                <div class="col-span-4 p-1" dir="rtl">العربية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 border-2 border-slate-800">
+                        <div class="col-span-6 border-r-2 border-slate-800 flex flex-col justify-between">
+                            <div class="bg-purple-700 text-white p-1 font-bold text-[10px] flex justify-between">
+                                <span>PREVIOUS EMPLOYMENT ABROAD</span>
+                                <span dir="rtl">خبرة</span>
+                            </div>
+                            <div class="p-2 min-h-[40px] font-sans text-slate-800 border-b-2 border-slate-800 uppercase">
+                                ${app.previous_employment || '-'}
+                            </div>
+                            
+                            <div class="bg-purple-700 text-white p-1 font-bold text-[10px] text-center">
+                                SKILL & EXPERIENCE
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">IRONING</div>
+                                <div class="col-span-3 border-x border-slate-300 p-1 text-center font-bold ${app.ironing === 'YES' ? 'text-green-600' : 'text-red-500'}">${app.ironing}</div>
+                                <div class="col-span-4 p-1 text-center" dir="rtl">الكوي</div>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">COOKING</div>
+                                <div class="col-span-3 border-x border-slate-300 p-1 text-center font-bold ${app.cooking === 'YES' ? 'text-green-600' : 'text-red-500'}">${app.cooking}</div>
+                                <div class="col-span-4 p-1 text-center" dir="rtl">الطبخ</div>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">BABY SITTING</div>
+                                <div class="col-span-3 border-x border-slate-300 p-1 text-center font-bold ${app.baby_sitting === 'YES' ? 'text-green-600' : 'text-red-500'}">${app.baby_sitting}</div>
+                                <div class="col-span-4 p-1 text-center" dir="rtl">عናية الرضع</div>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">WASHING</div>
+                                <div class="col-span-3 border-x border-slate-300 p-1 text-center font-bold ${app.washing === 'YES' ? 'text-green-600' : 'text-red-500'}">${app.washing}</div>
+                                <div class="col-span-4 p-1 text-center" dir="rtl">تعليم الأ</div>
+                            </div>
+                            <div class="grid grid-cols-12 border-b border-slate-300">
+                                <div class="col-span-5 p-1 font-bold">CLEANING</div>
+                                <div class="col-span-3 border-x border-slate-300 p-1 text-center font-bold ${app.cleaning === 'YES' ? 'text-green-600' : 'text-red-500'}">${app.cleaning}</div>
+                                <div class="col-span-4 p-1 text-center" dir="rtl">الغስيل</div>
+                            </div>
+                            <div class="grid grid-cols-12">
+                                <div class="col-span-3 p-1 font-bold">REMARK</div>
+                                <div class="col-span-9 border-l border-slate-300 p-1 font-sans text-slate-800 uppercase">${app.remark || '-'}</div>
+                            </div>
+                        </div>
+
+                        <div class="col-span-6 flex flex-col justify-between bg-slate-50 relative p-2 min-h-[280px]">
+                            <div class="flex flex-col space-y-3">
+                                <div>
+                                    <span class="text-[9px] text-slate-400 font-bold uppercase block mb-1">3x4 Photo / የጉርድ ፎቶ</span>
+                                    <div class="w-full h-[110px] bg-slate-100 border border-slate-300 flex items-center justify-center rounded overflow-hidden shadow-sm">
+                                        <img src="${passPhoto}" class="h-full w-auto object-contain" alt="3x4 Photo">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <span class="text-[9px] text-slate-400 font-bold uppercase block mb-1">Passport Copy / የፓስፖርት ፎቶ</span>
+                                    <div class="w-full h-[110px] bg-slate-100 border border-slate-300 flex items-center justify-center rounded overflow-hidden shadow-sm">
+                                        <img src="${passCopy}" class="h-full w-auto object-contain" alt="Passport Copy">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-[8px] text-slate-400 font-sans mt-3 text-right">
+                                AL MEWJUD AGENCY, MERKATO • +251990666999
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+
+            document.getElementById('adminCVPrintPreviewSection').classList.remove('hidden');
+            document.getElementById('adminCVPrintPreviewSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function printLoadedAdminCV() {
+            window.print();
+        }
+
+        function closeCVPrintPreview() {
+            document.getElementById('adminCVPrintPreviewSection').classList.add('hidden');
+            document.getElementById('adminClonedCVContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
